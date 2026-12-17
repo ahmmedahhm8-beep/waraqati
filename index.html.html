@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ورقتي – ترتيب المستندات على A4</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b7a6b">
+<link id="pwa-manifest" rel="manifest" href="">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%230b7a6b'/%3E%3Crect x='26' y='18' width='76' height='92' rx='8' fill='%23fff'/%3E%3Ctext x='64' y='74' font-size='44' text-anchor='middle' fill='%230b7a6b' font-family='sans-serif' font-weight='bold'%3E%D9%88%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#eef2f5;--sf:#ffffff;--sf2:#f4f7f9;--tx:#1b2430;--mu:#5d6b7c;
+  --ac:#0b7a6b;--ac-h:#096357;--ac2:#ffffff;--bd:#d3dae3;
+  --gn:#18c948;--rd:#ef4444;--pu:#a855f7;
+  --dg:#c0392b;--dg-bg:#fdecea;
+  --shadow:0 2px 10px rgba(0,0,0,.07);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12171d;--sf:#1c242d;--sf2:#242e3a;--tx:#e8edf3;--mu:#9aa8b8;
+    --ac:#3fc2ae;--ac-h:#2ea896;--ac2:#0b1a17;--bd:#334050;
+    --dg:#e74c3c;--dg-bg:#3b1e1e;--shadow:0 2px 14px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12171d;--sf:#1c242d;--sf2:#242e3a;--tx:#e8edf3;--mu:#9aa8b8;
+  --ac:#3fc2ae;--ac-h:#2ea896;--ac2:#0b1a17;--bd:#334050;
+  --dg:#e74c3c;--dg-bg:#3b1e1e;--shadow:0 2px 14px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:14.5px/1.45 Tajawal,system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+body.has-drawer{padding-bottom:270px}
+[hidden]{display:none!important}
+
+.app{max-width:1180px;margin:0 auto;padding:10px 12px 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--ac);color:var(--ac2);display:grid;place-items:center;font-weight:700;font-size:19px;box-shadow:var(--shadow)}
+h1{font-size:19px;margin:0;line-height:1.15}
+.subtitle{font-size:11.5px;color:var(--mu)}
+.header-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+.layout{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:920px){
+  .layout{grid-template-columns:490px 1fr}
+  .sticky-col{position:sticky;top:10px}
+}
+
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:700;margin:0 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.g label,.g3 label{flex-direction:column;align-items:stretch;gap:3px}
+
+button,.btn{
+  font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);
+  border-radius:9px;padding:7px 11px;cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;gap:5px;transition:background .15s,transform .05s;user-select:none;
+}
+button:hover,.btn:hover{background:var(--sf2)}
+button:active,.btn:active{transform:scale(.97)}
+button.p,.btn.p{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:700}
+button.p:hover,.btn.p:hover{background:var(--ac-h)}
+button.dg{border-color:var(--dg);color:var(--dg);font-weight:700}
+button.dg:hover{background:var(--dg-bg)}
+button.sm,.btn.sm{padding:5px 9px;font-size:12px}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+label{display:flex;align-items:center;gap:6px;color:var(--mu);font-size:12.5px;cursor:pointer}
+input[type=number],input[type=text],select{
+  width:100%;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--bd);
+  border-radius:7px;background:var(--bg);color:var(--tx);
+}
+input[type=color]{width:40px;height:32px;border:1px solid var(--bd);border-radius:7px;padding:2px;background:var(--bg);cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+small{color:var(--mu);display:block;margin-top:5px;line-height:1.4;font-size:11.5px}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--sf2);border:1px solid var(--bd);color:var(--mu)}
+
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.preset-btn{flex-direction:column;align-items:flex-start;text-align:right;padding:9px 11px;border-radius:10px;background:var(--sf2);width:100%}
+.preset-btn b{font-size:13px;color:var(--tx)}
+.preset-btn span{font-size:11px;color:var(--mu)}
+
+.canvas-wrap{
+  position:relative;background:var(--sf2);border-radius:10px;padding:12px;margin:10px 0;
+  display:flex;justify-content:center;align-items:center;border:1px dashed var(--bd);
+}
+.sheet-stage{position:relative;width:100%;max-width:420px;line-height:0}
+#cv{
+  width:100%;display:block;touch-action:none;
+  border:1px solid #cbd5e1;box-shadow:0 4px 18px rgba(0,0,0,.18);background:#fff;border-radius:2px;
+}
+
+/* طبقة التحكم العائمة حول المستند المحدد */
+#selOverlay{position:absolute;pointer-events:none;border:2px solid var(--gn);border-radius:2px;z-index:10;transform-origin:center center}
+.dim-badge{
+  position:absolute;top:-38px;left:50%;transform:translateX(-50%);
+  background:#111418;color:#fff;padding:4px 10px;border-radius:6px;
+  font-size:12px;font-weight:700;white-space:nowrap;pointer-events:auto;
+  cursor:pointer;display:flex;align-items:center;gap:5px;direction:ltr;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);
+}
+.dim-badge svg{width:12px;height:12px;fill:#fff}
+.angle-badge{
+  position:absolute;top:-65px;left:50%;transform:translateX(-50%);
+  background:var(--ac);color:var(--ac2);padding:2px 8px;border-radius:99px;
+  font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;direction:ltr;
+  box-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+.hdl{
+  position:absolute;width:30px;height:30px;border-radius:50%;border:2px solid #fff;
+  display:grid;place-items:center;pointer-events:auto;cursor:pointer;padding:0;
+  box-shadow:0 2px 8px rgba(0,0,0,.32);touch-action:none;color:#fff;
+}
+.hdl svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.hdl-rot{top:-15px;left:-15px;background:var(--gn);cursor:grab}
+.hdl-rot:active{cursor:grabbing}
+.hdl-del{top:-15px;right:-15px;background:var(--rd)}
+.hdl-crop{bottom:-15px;right:-15px;background:var(--pu)}
+.hdl-res{bottom:-15px;left:-15px;background:var(--gn);cursor:nwse-resize}
+
+/* شريط الفلاتر السفلي المدمج */
+#filterDrawer{
+  position:fixed;bottom:0;left:0;right:0;z-index:120;
+  background:#1f2428;color:#f1f5f9;border-top:1px solid #334155;
+  box-shadow:0 -4px 20px rgba(0,0,0,.35);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+}
+.fd-inner{max-width:760px;margin:0 auto}
+.fd-presets{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fd-chip{
+  background:#2d343a;color:#e2e8f0;border:1px solid #475569;border-radius:99px;
+  padding:4px 10px;font-size:11.5px;cursor:pointer;
+}
+.fd-chip.active,.fd-chip:hover{background:#0b7a6b;border-color:#3fc2ae;color:#fff}
+.fd-body{display:flex;gap:12px;align-items:center}
+.fd-sliders{flex:1;display:grid;grid-template-columns:1fr;gap:4px}
+@media(min-width:600px){.fd-sliders{grid-template-columns:1fr 1fr;gap:4px 14px}}
+.fd-row{display:flex;align-items:center;gap:8px;font-size:11.5px;direction:ltr}
+.fd-row svg{width:16px;height:16px;stroke:#cbd5e1;fill:none;stroke-width:2;flex-shrink:0}
+.fd-row span{width:28px;text-align:right;font-variant-numeric:tabular-nums;color:#cbd5e1}
+.fd-side{display:flex;flex-direction:column;gap:6px;border-right:1px solid #334155;padding-right:10px}
+.fd-side button{background:#2d343a;color:#fff;border-color:#475569;padding:7px 12px}
+
+/* التنبيهات */
+.toast{
+  margin-top:8px;padding:8px 11px;border-radius:9px;font-size:12.5px;
+  background:var(--sf2);border:1px solid var(--bd);color:var(--tx);display:none;
+}
+.toast.show{display:block}
+.toast.ok{border-color:var(--ac);color:var(--ac);font-weight:500}
+.toast.err{border-color:var(--dg);color:var(--dg);background:var(--dg-bg)}
+
+/* النوافذ المنبثقة: مخفية تماماً افتراضياً لتجنب الشاشة السوداء */
+.modal-bg{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:220;
+  align-items:center;justify-content:center;padding:12px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--sf);border:1px solid var(--bd);border-radius:14px;
+  width:100%;max-width:480px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.45);
+  max-height:92vh;overflow-y:auto;
+}
+
+/* نافذة ضبط الحدود مع العدسة المكبرة */
+#cropModal{
+  display:none;position:fixed;inset:0;background:#0a0d10;z-index:300;
+  flex-direction:column;
+}
+#cropModal.open{display:flex}
+.crop-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:#161b20;color:#fff;border-bottom:1px solid #2d3748;
+}
+.crop-header h2{margin:0;font-size:16px;font-weight:700}
+.crop-header button{background:transparent;border:none;color:#fff;padding:6px}
+.crop-header svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2}
+.crop-stage{
+  position:relative;flex:1;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:14px;background:#0a0d10;
+}
+#cropCv{max-width:100%;max-height:100%;display:block;touch-action:none;cursor:crosshair}
+#loupeCv{
+  position:absolute;top:14px;right:14px;width:124px;height:124px;border-radius:50%;
+  border:3px solid var(--gn);box-shadow:0 4px 18px rgba(0,0,0,.65);
+  pointer-events:none;background:#000;z-index:310;display:none;
+}
+#loupeCv.show{display:block}
+#loupeCv.left{right:auto;left:14px}
+.crop-footer{
+  display:flex;align-items:center;justify-content:space-around;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));
+  background:#161b20;border-top:1px solid #2d3748;
+}
+.crop-footer button{background:transparent;border:none;color:#fff;padding:10px 14px;border-radius:10px}
+.crop-footer button:hover{background:#2d3748}
+.crop-footer button.confirm{background:var(--ac);color:#fff}
+.crop-footer svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2}
+
+/* نافذة إدارة الصفحات المصغرة */
+.pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}
+.page-thumb{
+  background:var(--sf2);border:2px solid var(--bd);border-radius:10px;padding:6px;
+  display:flex;flex-direction:column;gap:6px;align-items:center;
+}
+.page-thumb.active{border-color:var(--ac)}
+.page-thumb img{width:100%;aspect-ratio:210/297;object-fit:contain;background:#fff;border-radius:4px;border:1px solid #cbd5e1;cursor:pointer}
+.page-thumb-actions{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.page-thumb-actions button{padding:3px 6px;font-size:11px}
+
+/* نافذة المعاينة بملء الشاشة */
+#viewerModal{
+  display:none;position:fixed;inset:0;background:rgba(10,13,16,.95);z-index:320;
+  flex-direction:column;color:#fff;
+}
+#viewerModal.open{display:flex}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#161b20}
+.viewer-body{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:16px}
+#viewerImg{max-width:none;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.6);transition:width .15s}
+
+/* الطباعة النظيفة */
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff!important;margin:0!important;padding:0!important}
+  .app,#filterDrawer,.modal-bg,#cropModal,#viewerModal{display:none!important}
+  #printArea{display:block!important}
+  #printArea img{width:210mm;height:297mm;display:block;page-break-after:always;break-after:page}
+  #printArea img:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">و</div>
+      <div>
+        <h1>ورقتي</h1>
+        <div class="subtitle">ترتيب المستندات والهويات على A4 للطباعة على الوجهين</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="backupSaveBtn" class="sm" title="حفظ نسخة احتياطية للمشروع">💾 حفظ المشروع</button>
+      <label class="btn sm" title="استيراد مشروع محفوظ"><input id="backupLoadInput" type="file" accept=".json,application/json" hidden>📂 استيراد</label>
+      <button id="undoBtn" class="sm" disabled title="تراجع">↶ تراجع</button>
+      <button id="themeBtn" class="sm" title="تبديل المظهر">🌓 المظهر</button>
+      <button id="clearAllBtn" class="sm dg" title="مسح جميع الصفحات">مسح الكل</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- العمود الأيمن: ورقة A4 والتصدير -->
+    <div class="sticky-col">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <button id="pv" class="sm">السابقة</button>
+          <div style="text-align:center">
+            <b id="pl">صفحة 1 / 1</b>
+            <span id="pageKind" class="badge">الوجه</span>
+            <span id="saveStatus" class="badge">محفوظ</span>
+          </div>
+          <button id="nx" class="sm">التالية</button>
+          <div class="row" style="gap:4px">
+            <button id="ap" class="sm p">+ صفحة</button>
+            <button id="pagesMgrBtn" class="sm" title="إدارة وإعادة ترتيب الصفحات">🗂 الصفحات</button>
+            <button id="viewerBtn" class="sm" title="معاينة بملء الشاشة">👁</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <div class="sheet-stage">
+            <canvas id="cv" width="630" height="891"></canvas>
+            <!-- أزرار التحكم العائمة حول المستند المحدد -->
+            <div id="selOverlay" hidden>
+              <div class="angle-badge" id="angleBadge" hidden>0.0°</div>
+              <button type="button" class="dim-badge" id="dimBadge" title="اضغط لتعديل الأبعاد يدوياً">
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                <span id="dimText">85.6 × 54.0 mm</span>
+              </button>
+              <button type="button" class="hdl hdl-rot" id="ovRot" title="اسحب للتدوير الحر أو انقر لتدوير 90°">
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+              </button>
+              <button type="button" class="hdl hdl-del" id="ovDel" title="حذف المستند">
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <button type="button" class="hdl hdl-crop" id="ovCrop" title="ضبط الحدود والقص">
+                <svg viewBox="0 0 24 24"><path d="M6.13 1L6 16a2 2 0 002 2h15"/><path d="M1 6.13L16 6a2 2 0 012 2v15"/></svg>
+              </button>
+              <button type="button" class="hdl hdl-res" id="ovRes" title="اسحب لتغيير الحجم">
+                <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <label><input type="checkbox" id="bd" checked>إطار قص</label>
+            <label><input type="checkbox" id="snap" checked>خطوط إرشاد</label>
+          </div>
+          <div class="row">
+            <button id="ar" class="sm">ترتيب تلقائي</button>
+            <button id="fillBtn" class="sm" disabled>ملء الورقة</button>
+            <button id="dp" class="sm">حذف الصفحة</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:8px" id="quickItemActions" hidden>
+          <button id="dupBtn" class="sm p">استنساخ نسخة</button>
+          <button id="centerBtn" class="sm">توسيط</button>
+          <label>عدد:<input type="number" id="dupCount" value="4" min="1" max="30" style="width:52px;padding:4px 6px"></label>
+          <button id="dupMultiBtn" class="sm">استنساخ متعدد</button>
+        </div>
+
+        <!-- لوحة التدوير الحر والتحريك الدقيق والترتيب الرأسي للطبقات -->
+        <div id="transformPanel" hidden style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <b style="font-size:12.5px">التدوير الحر (زاوية حرة)</b>
+            <div class="row" style="gap:4px">
+              <button type="button" class="sm" id="rotMinus1">−1°</button>
+              <input type="number" id="rotInput" step="0.5" min="-180" max="180" value="0" style="width:64px;padding:4px 6px;text-align:center;direction:ltr">
+              <button type="button" class="sm" id="rotPlus1">+1°</button>
+              <button type="button" class="sm" id="rotResetBtn">0°</button>
+            </div>
+          </div>
+          <input type="range" id="rotSlider" min="-180" max="180" step="0.5" value="0" style="margin-bottom:8px;direction:ltr">
+          <div class="row" style="justify-content:space-between">
+            <div class="row" style="gap:4px">
+              <span style="font-size:12px;color:var(--mu)">تحريك:</span>
+              <button type="button" class="sm" id="nudgeUp">▲</button>
+              <button type="button" class="sm" id="nudgeDown">▼</button>
+              <button type="button" class="sm" id="nudgeRight">▶</button>
+              <button type="button" class="sm" id="nudgeLeft">◀</button>
+              <select id="nudgeStep" style="width:66px;padding:4px;font-size:12px">
+                <option value="0.5">0.5 مم</option>
+                <option value="1" selected>1 مم</option>
+                <option value="5">5 مم</option>
+              </select>
+            </div>
+            <div class="row" style="gap:4px">
+              <button type="button" class="sm" id="bringFwdBtn">▲ أمام</button>
+              <button type="button" class="sm" id="sendBackBtn">▼ خلف</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- التصدير والطباعة -->
+      <div class="card">
+        <div class="g">
+          <button id="exOpenBtn" class="p" style="padding:10px">تصدير PDF متقدم</button>
+          <button id="printBtn" style="padding:10px">طباعة مباشرة</button>
+        </div>
+        <div id="msg" class="toast"></div>
+      </div>
+    </div>
+
+    <!-- العمود الأيسر: القوالب والأدوات -->
+    <div>
+      <div class="card">
+        <div class="card-title">
+          <span>القوالب الجاهزة وإضافة المستندات</span>
+          <span class="badge">A4 • 210×297 مم</span>
+        </div>
+        <div class="preset-grid" style="margin-bottom:8px">
+          <label class="btn preset-btn" style="border-color:var(--ac)">
+            <input id="idf" type="file" accept="image/*" multiple hidden>
+            <b>قالب الهوية ×5</b>
+            <span>الوجه ثم الظهر (معكوس أفقياً)</span>
+          </label>
+          <label class="btn preset-btn">
+            <input id="card2f" type="file" accept="image/*" multiple hidden>
+            <b>بطاقة / إقامة ×2</b>
+            <span>نسختان وسط الورقة</span>
+          </label>
+          <label class="btn preset-btn">
+            <input id="passf" type="file" accept="image/*" hidden>
+            <b>جواز سفر / مستند كبير</b>
+            <span>نسخة كبيرة بعرض الورقة</span>
+          </label>
+          <label class="btn preset-btn">
+            <input id="grid4f" type="file" accept="image/*" hidden>
+            <b>شبكة 2×2 (4 نسخ)</b>
+            <span>أربع نسخ متساوية</span>
+          </label>
+        </div>
+        <div class="row" style="margin-bottom:7px">
+          <label class="btn p" style="flex:1"><input id="addf" type="file" accept="image/*" multiple hidden>+ إضافة صورة مستند</label>
+          <button id="camOpenBtn" style="flex:1">📷 كاميرا مباشرة</button>
+        </div>
+        <div class="row">
+          <label class="btn" style="flex:1"><input id="backf" type="file" accept="image/*" multiple hidden>إضافة الظهر للصفحة التالية</label>
+          <button id="qrOpenBtn" style="flex:1">▦ إضافة رمز QR</button>
+          <button id="addTextBtn" style="flex:1">📝 إضافة نص</button>
+        </div>
+      </div>
+
+      <!-- لوحة تعديل النص الحر المحدد -->
+      <div class="card" id="textPanel" hidden>
+        <div class="card-title">
+          <span>النص المحدد</span>
+          <button id="delTextBtn" class="sm dg">حذف النص</button>
+        </div>
+        <label style="flex-direction:column;align-items:stretch;margin-bottom:8px">
+          محتوى النص
+          <input type="text" id="tVal" placeholder="اكتب النص هنا...">
+        </label>
+        <div class="g3">
+          <label>الحجم (مم)<input type="number" id="tSize" min="3" max="40" step="0.5"></label>
+          <label>اللون<input type="color" id="tColor" style="width:100%"></label>
+          <label>التدوير (°)<input type="number" id="tRot" min="-180" max="180" step="5"></label>
+        </div>
+      </div>
+
+      <!-- العلامة المائية -->
+      <div class="card">
+        <div class="card-title">
+          <span>العلامة المائية (Watermark)</span>
+          <label><input type="checkbox" id="wmOn">تفعيل</label>
+        </div>
+        <div id="wmControls" hidden>
+          <label style="flex-direction:column;align-items:stretch;margin-bottom:8px">
+            نص العلامة المائية
+            <input type="text" id="wmText" value="نسخة للتقديم فقط - غير صالحة لغير هذا الغرض">
+          </label>
+          <div class="g3" style="margin-bottom:8px">
+            <label>اللون<input type="color" id="wmColor" value="#c0392b" style="width:100%"></label>
+            <label>الشفافية (%)<input type="number" id="wmAlpha" min="5" max="80" value="22"></label>
+            <label>الزاوية (°)<input type="number" id="wmAngle" min="-90" max="90" value="-30"></label>
+          </div>
+          <label style="flex-direction:column;align-items:stretch">
+            حجم الخط (<span id="wmSizeV">10 مم</span>)
+            <input type="range" id="wmSize" min="4" max="24" value="10">
+          </label>
+        </div>
+      </div>
+
+      <!-- معايرة الوجهين -->
+      <div class="card">
+        <div class="card-title">
+          <span>معايرة الطباعة على الوجهين (للصفحة الخلفية)</span>
+          <button id="resetCal" class="sm">تصفير</button>
+        </div>
+        <div class="g">
+          <div>
+            <label style="margin-bottom:4px">إزاحة أفقية X (مم)</label>
+            <div class="row" style="flex-wrap:nowrap">
+              <button class="sm" id="calXm">−0.5</button>
+              <input type="number" id="calX" value="0" step="0.5" style="text-align:center">
+              <button class="sm" id="calXp">+0.5</button>
+            </div>
+          </div>
+          <div>
+            <label style="margin-bottom:4px">إزاحة عمودية Y (مم)</label>
+            <div class="row" style="flex-wrap:nowrap">
+              <button class="sm" id="calYm">−0.5</button>
+              <input type="number" id="calY" value="0" step="0.5" style="text-align:center">
+              <button class="sm" id="calYp">+0.5</button>
+            </div>
+          </div>
+        </div>
+        <small>عند طباعة الوجهين مع القلب على الحافة الطويلة، عدّل القيم إذا كان هناك ترحيل بسيط من الطابعة.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- شريط الفلاتر السفلي المدمج (فلاتر المسح المتقدمة) -->
+<div id="filterDrawer" hidden>
+  <div class="fd-inner">
+    <div class="fd-presets">
+      <div class="row" style="gap:5px">
+        <button type="button" class="fd-chip" data-pr="orig">الأصل</button>
+        <button type="button" class="fd-chip" data-pr="magic">اللون السحري</button>
+        <button type="button" class="fd-chip" data-pr="whiten">تبييض الخلفية</button>
+        <button type="button" class="fd-chip" data-pr="gray">تدرج رمادي</button>
+        <button type="button" class="fd-chip" data-pr="bw">أبيض وأسود</button>
+      </div>
+      <button type="button" class="fd-chip" id="applyAllBtn">تطبيق على كل النسخ</button>
+    </div>
+    <div class="fd-body">
+      <div class="fd-sliders">
+        <div class="fd-row" title="السطوع"><span>☀</span><input type="range" id="fBright" min="-100" max="100" value="0"><span id="vBright">0</span></div>
+        <div class="fd-row" title="التباين"><span>◐</span><input type="range" id="fContrast" min="-100" max="100" value="0"><span id="vContrast">0</span></div>
+        <div class="fd-row" title="التشبع"><span>◉</span><input type="range" id="fSat" min="-100" max="100" value="0"><span id="vSat">0</span></div>
+        <div class="fd-row" title="رمادي"><span>▒</span><input type="range" id="fGray" min="0" max="100" value="0"><span id="vGray">0</span></div>
+        <div class="fd-row" title="الشفافية"><span>💧</span><input type="range" id="fOp" min="10" max="100" value="100"><span id="vOp">100</span></div>
+      </div>
+      <div class="fd-side">
+        <button type="button" id="fdCropBtn" title="ضبط الحدود">✂ قص</button>
+        <button type="button" id="fdDoneBtn">تم</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تعديل الأبعاد -->
+<div class="modal-bg" id="dimModal">
+  <div class="modal">
+    <div class="card-title"><span>تعديل الأبعاد والموضع (مم)</span><button class="sm" data-close="dimModal">إغلاق</button></div>
+    <div class="g" style="margin-bottom:8px">
+      <label>العرض (مم)<input type="number" id="mW" step="0.5" min="10" max="210"></label>
+      <label>الارتفاع (مم)<input type="number" id="mH" step="0.5" min="10" max="297"></label>
+      <label>من اليسار X<input type="number" id="mX" step="0.5" min="0" max="210"></label>
+      <label>من الأعلى Y<input type="number" id="mY" step="0.5" min="0" max="297"></label>
+    </div>
+    <label style="margin-bottom:10px"><input type="checkbox" id="mLock" checked>الحفاظ على نسبة الطول والعرض</label>
+    <div class="g">
+      <button id="mIdSize" class="sm">حجم هوية (85.6×54)</button>
+      <button id="mSaveDim" class="p sm">تطبيق</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة إدارة وإعادة ترتيب الصفحات -->
+<div class="modal-bg" id="pagesModal">
+  <div class="modal" style="max-width:600px">
+    <div class="card-title"><span>إدارة وإعادة ترتيب الصفحات</span><button class="sm" data-close="pagesModal">إغلاق</button></div>
+    <div class="pages-grid" id="pagesGrid"></div>
+    <div class="row" style="justify-content:space-between">
+      <button id="pmAddPage" class="p sm">+ إضافة صفحة فارغة</button>
+      <button class="sm" data-close="pagesModal">تم</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة مولد رمز QR -->
+<div class="modal-bg" id="qrModal">
+  <div class="modal">
+    <div class="card-title"><span>إضافة رمز QR / باركود</span><button class="sm" data-close="qrModal">إغلاق</button></div>
+    <label style="flex-direction:column;align-items:stretch;margin-bottom:8px">
+      النص أو الرابط أو رقم الهاتف
+      <input type="text" id="qrText" placeholder="https://example.com أو 0770...">
+    </label>
+    <label style="flex-direction:column;align-items:stretch;margin-bottom:10px">
+      حجم الرمز على الورقة (مم)
+      <input type="number" id="qrSize" value="30" min="15" max="120">
+    </label>
+    <div id="qrHiddenBox" hidden></div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="sm" data-close="qrModal">إلغاء</button>
+      <button id="qrInsertBtn" class="p sm">إدراج على الورقة</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تصدير PDF متقدم -->
+<div class="modal-bg" id="exportModal">
+  <div class="modal">
+    <div class="card-title"><span>تصدير PDF متقدم</span><button class="sm" data-close="exportModal">إغلاق</button></div>
+    <label style="flex-direction:column;align-items:stretch;margin-bottom:8px">
+      اسم الملف
+      <input type="text" id="exFileName" value="waraqati.pdf" style="direction:ltr">
+    </label>
+    <div class="g" style="margin-bottom:8px">
+      <label>جودة الضغط
+        <select id="exQuality">
+          <option value="0.95">عالية (0.95)</option>
+          <option value="0.78" selected>متوسطة (0.78)</option>
+          <option value="0.55">صغيرة (0.55)</option>
+        </select>
+      </label>
+      <label>نطاق الصفحات
+        <select id="exRange">
+          <option value="all" selected>جميع الصفحات</option>
+          <option value="cur">الصفحة الحالية فقط</option>
+        </select>
+      </label>
+    </div>
+    <label style="margin-bottom:12px"><input type="checkbox" id="exCropMarks" checked>تضمين علامات وإطارات القص</label>
+    <div class="row" style="justify-content:flex-end">
+      <button class="sm" data-close="exportModal">إلغاء</button>
+      <button id="exConfirmBtn" class="p sm">تحميل PDF الآن</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الكاميرا المباشرة -->
+<div class="modal-bg" id="camModal">
+  <div class="modal" style="max-width:520px">
+    <div class="card-title"><span>التقاط صورة بالكاميرا</span><button class="sm" id="camCloseBtn">إغلاق</button></div>
+    <video id="camVideo" autoplay playsinline style="width:100%;border-radius:10px;background:#000;max-height:55vh"></video>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button id="camSnapBtn" class="p" style="padding:10px 24px">📸 التقاط وإضافة</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة المعاينة بملء الشاشة -->
+<div id="viewerModal">
+  <div class="viewer-bar">
+    <b>معاينة الصفحة بملء الشاشة</b>
+    <div class="row">
+      <button class="sm" id="vZoomOut">−</button>
+      <span id="vZoomVal" style="font-size:12px;min-width:42px;text-align:center">100%</span>
+      <button class="sm" id="vZoomIn">+</button>
+      <button class="sm dg" id="vClose">إغلاق</button>
+    </div>
+  </div>
+  <div class="viewer-body">
+    <img id="viewerImg" alt="معاينة الصفحة" style="width:100%;max-width:790px">
+  </div>
+</div>
+
+<!-- نافذة ضبط الحدود مع العدسة المكبرة -->
+<div id="cropModal">
+  <div class="crop-header">
+    <button type="button" id="cropCancel" aria-label="رجوع">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+    <h2>ضبط الحدود</h2>
+    <div style="width:40px"></div>
+  </div>
+  <div class="crop-stage" id="cropStage">
+    <canvas id="cropCv"></canvas>
+    <canvas id="loupeCv" width="160" height="160"></canvas>
+  </div>
+  <div class="crop-footer">
+    <button type="button" id="cropApply" class="confirm" title="تطبيق القص وتصحيح المنظور">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </button>
+    <button type="button" id="cropRotR" title="تدوير يمين 90°">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button type="button" id="cropRotL" title="تدوير يسار 90°">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 102.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <button type="button" id="cropFull" title="تحديد كامل الصورة">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+    </button>
+    <button type="button" id="cropReset" title="إعادة ضبط">
+      <svg viewBox="0 0 24 24"><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = s => document.querySelector(s);
+  const cv = $('#cv'), ctx = cv.getContext('2d');
+  const selOverlay = $('#selOverlay'), filterDrawer = $('#filterDrawer');
+
+  const F0 = () => ({ br: 0, ct: 0, st: 0, gs: 0, op: 100 });
+  const PRESETS = {
+    orig:   { br: 0,  ct: 0,  st: 0,  gs: 0,   op: 100 },
+    magic:  { br: 10, ct: 42, st: 32, gs: 0,   op: 100 },
+    whiten: { br: 24, ct: 65, st: 0,  gs: 0,   op: 100 },
+    gray:   { br: 4,  ct: 18, st: 0,  gs: 100, op: 100 },
+    bw:     { br: 12, ct: 85, st: 0,  gs: 100, op: 100 }
+  };
+
+  let items = [], texts = [];
+  let sel = null, selType = null;
+  let cur = 0, pages = 1, history = [];
+  let drag = null, resizeDrag = null, rotateDrag = null, guideX = null, guideY = null;
+  let wm = { on: false, text: 'نسخة للتقديم فقط - غير صالحة لغير هذا الغرض', color: '#c0392b', alpha: 22, angle: -30, size: 10 };
+  let cal = { x: 0, y: 0 };
+  let saveTimer = null, camStream = null;
+  let lastPreset = localStorage.getItem('waraqati_last_preset') || 'orig';
+
+  // --- أدوات مساعدة عامة ---
+  const toast = (text, type = '') => {
+    const m = $('#msg'); m.textContent = text; m.className = 'toast show ' + type;
+  };
+
+  document.querySelectorAll('[data-close]').forEach(b => {
+    b.onclick = () => $('#' + b.dataset.close).classList.remove('open');
+  });
+
+  // PWA Manifest ديناميكي
+  try {
+    const manifest = {
+      name: 'ورقتي – ترتيب المستندات على A4', short_name: 'ورقتي',
+      start_url: '.', display: 'standalone', background_color: '#eef2f5', theme_color: '#0b7a6b',
+      lang: 'ar', dir: 'rtl',
+      icons: [{ src: document.querySelector('link[rel="icon"]').href, sizes: '128x128', type: 'image/svg+xml' }]
+    };
+    $('#pwa-manifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+  } catch (e) {}
+
+  // المظهر الفاتح / الداكن
+  const savedTheme = localStorage.getItem('waraqati_theme');
+  if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+  $('#themeBtn').onclick = () => {
+    const c = document.documentElement.getAttribute('data-theme');
+    const isDark = c === 'dark' || (!c && window.matchMedia('(prefers-color-scheme:dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('waraqati_theme', next);
+  };
+
+  // --- التدوير الحر والهندسة ---
+  const getAngle = it => (typeof it.angle === 'number' && !isNaN(it.angle)) ? it.angle : 0;
+  const normAngle = deg => {
+    let a = ((deg + 180) % 360 + 360) % 360 - 180;
+    return Math.round((a === -180 && deg > 0 ? 180 : a) * 2) / 2;
+  };
+  const snapAngle = deg => {
+    for (const t of [-180, -135, -90, -45, 0, 45, 90, 135, 180]) if (Math.abs(deg - t) <= 3.5) return t;
+    return deg;
+  };
+  const pointInRot = (px, py, it) => {
+    const cx = it.x + it.w / 2, cy = it.y + it.h / 2;
+    const rad = -getAngle(it) * Math.PI / 180;
+    const dx = px - cx, dy = py - cy;
+    const lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+    const ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+    return Math.abs(lx) <= it.w / 2 && Math.abs(ly) <= it.h / 2;
+  };
+
+  const cssFilter = f => `brightness(${100 + (f.br || 0)}%) contrast(${100 + (f.ct || 0)}%) saturate(${100 + (f.st || 0)}%) grayscale(${f.gs || 0}%)`;
+
+  // --- التراجع والحفظ التلقائي ---
+  function snapshot() {
+    history.push({
+      pages, cur, wm: { ...wm }, cal: { ...cal },
+      items: items.map(it => ({ ...it, f: { ...it.f } })),
+      texts: texts.map(t => ({ ...t }))
+    });
+    if (history.length > 20) history.shift();
+    $('#undoBtn').disabled = false;
+  }
+  $('#undoBtn').onclick = () => {
+    if (!history.length) return;
+    const p = history.pop();
+    items = p.items; texts = p.texts; wm = p.wm; cal = p.cal;
+    pages = p.pages; cur = Math.min(p.cur, pages - 1);
+    sel = null; selType = null;
+    $('#undoBtn').disabled = !history.length;
+    syncSettings(); draw(); scheduleSave();
+  };
+
+  function scheduleSave() {
+    $('#saveStatus').textContent = 'جاري الحفظ...';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        const data = {
+          pages, cur, wm, cal, texts,
+          items: items.map(it => ({ src: it.src, pg: it.pg, w: it.w, h: it.h, x: it.x, y: it.y, angle: getAngle(it), f: it.f }))
+        };
+        localStorage.setItem('waraqati_v4', JSON.stringify(data));
+        $('#saveStatus').textContent = 'محفوظ';
+      } catch (e) { $('#saveStatus').textContent = 'الذاكرة ممتلئة'; }
+    }, 350);
+  }
+
+  async function restoreState() {
+    try {
+      const raw = localStorage.getItem('waraqati_v4');
+      if (!raw) return;
+      await applyProjectData(JSON.parse(raw));
+    } catch (e) {}
+  }
+
+  async function applyProjectData(d) {
+    if (d.wm) wm = d.wm;
+    if (d.cal) cal = d.cal;
+    texts = Array.isArray(d.texts) ? d.texts : [];
+    if (Array.isArray(d.items)) {
+      items = await Promise.all(d.items.map(async it => ({ ...it, f: { ...F0(), ...(it.f || {}) }, img: await loadSrc(it.src) })));
+    } else items = [];
+    pages = d.pages || 1; cur = Math.min(d.cur || 0, pages - 1);
+    sel = null; selType = null;
+    syncSettings(); draw();
+  }
+
+  function syncSettings() {
+    $('#wmOn').checked = wm.on; $('#wmControls').hidden = !wm.on;
+    $('#wmText').value = wm.text; $('#wmColor').value = wm.color;
+    $('#wmAlpha').value = wm.alpha; $('#wmAngle').value = wm.angle;
+    $('#wmSize').value = wm.size; $('#wmSizeV').textContent = wm.size + ' مم';
+    $('#calX').value = cal.x; $('#calY').value = cal.y;
+  }
+
+  // --- تحميل الصور ---
+  const loadSrc = src => new Promise((res, rej) => {
+    const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src;
+  });
+  function loadFile(file, maxDim = 1500) {
+    return new Promise((res, rej) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) { const r = Math.min(maxDim / w, maxDim / h); w = Math.round(w * r); h = Math.round(h * r); }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const src = c.toDataURL('image/jpeg', 0.88);
+          loadSrc(src).then(im => res({ src, img: im }));
+        };
+        img.onerror = rej; img.src = reader.result;
+      };
+      reader.onerror = rej; reader.readAsDataURL(file);
+    });
+  }
+  function mk(loaded, pg, w) {
+    let h = w * loaded.img.height / loaded.img.width;
+    if (h > 277) { h = 277; w = h * loaded.img.width / loaded.img.height; }
+    return { img: loaded.img, src: loaded.src, pg, w, h, x: 10, y: 10, angle: 0, f: { ...PRESETS[lastPreset] || F0() } };
+  }
+
+  // --- الرسم على ورقة A4 ---
+  function render(c, k, pg, ui, showBorders = $('#bd').checked) {
+    c.fillStyle = '#fff'; c.fillRect(0, 0, 210 * k, 297 * k);
+    const ox = (pg % 2 === 1) ? cal.x : 0;
+    const oy = (pg % 2 === 1) ? cal.y : 0;
+
+    c.save(); c.translate(ox * k, oy * k);
+    for (const it of items) {
+      if (it.pg !== pg) continue;
+      c.save();
+      c.globalAlpha = Math.max(0.1, Math.min(1, (it.f.op ?? 100) / 100));
+      c.translate((it.x + it.w / 2) * k, (it.y + it.h / 2) * k);
+      c.rotate(getAngle(it) * Math.PI / 180);
+      c.filter = cssFilter(it.f);
+      c.drawImage(it.img, -it.w * k / 2, -it.h * k / 2, it.w * k, it.h * k);
+      c.filter = 'none';
+      if (showBorders) {
+        c.lineWidth = 0.3 * k; c.strokeStyle = '#888';
+        c.strokeRect(-it.w * k / 2, -it.h * k / 2, it.w * k, it.h * k);
+      }
+      c.restore();
+    }
+    for (const t of texts) {
+      if (t.pg !== pg) continue;
+      c.save(); c.translate(t.x * k, t.y * k); c.rotate(t.rot * Math.PI / 180);
+      c.font = `700 ${t.size * k}px Tajawal, sans-serif`; c.fillStyle = t.color;
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t.text, 0, 0);
+      if (ui && selType === 'txt' && t === sel) {
+        const mw = c.measureText(t.text).width + 12, mh = t.size * k + 10;
+        c.strokeStyle = '#0b7a6b'; c.lineWidth = 1.5; c.setLineDash([4, 3]);
+        c.strokeRect(-mw / 2, -mh / 2, mw, mh); c.setLineDash([]);
+      }
+      c.restore();
+    }
+    c.restore();
+
+    if (wm.on && wm.text.trim()) {
+      c.save(); c.globalAlpha = Math.max(0.05, Math.min(0.85, wm.alpha / 100));
+      c.fillStyle = wm.color; c.font = `700 ${wm.size * k}px Tajawal, sans-serif`;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      for (let y = 35 * k; y < 290 * k; y += 55 * k) {
+        c.save(); c.translate(105 * k, y); c.rotate(wm.angle * Math.PI / 180); c.fillText(wm.text, 0, 0); c.restore();
+      }
+      c.restore();
+    }
+
+    if (ui && $('#snap').checked) {
+      c.save(); c.strokeStyle = 'rgba(11,122,107,0.65)'; c.lineWidth = 1.2; c.setLineDash([4, 4]);
+      if (guideX !== null) { c.beginPath(); c.moveTo(guideX * k, 0); c.lineTo(guideX * k, 297 * k); c.stroke(); }
+      if (guideY !== null) { c.beginPath(); c.moveTo(0, guideY * k); c.lineTo(210 * k, guideY * k); c.stroke(); }
+      c.restore();
+    }
+  }
+
+  function updateOverlay() {
+    if (!sel || selType !== 'img' || sel.pg !== cur) {
+      selOverlay.hidden = true; filterDrawer.hidden = true;
+      $('#textPanel').hidden = !(sel && selType === 'txt');
+      $('#quickItemActions').hidden = true; $('#transformPanel').hidden = true;
+      $('#fillBtn').disabled = true; document.body.classList.remove('has-drawer');
+      return;
+    }
+    const ox = (cur % 2 === 1) ? cal.x : 0, oy = (cur % 2 === 1) ? cal.y : 0;
+    const ang = getAngle(sel);
+    selOverlay.hidden = false;
+    selOverlay.style.left = ((sel.x + ox) / 210 * 100) + '%';
+    selOverlay.style.top = ((sel.y + oy) / 297 * 100) + '%';
+    selOverlay.style.width = (sel.w / 210 * 100) + '%';
+    selOverlay.style.height = (sel.h / 297 * 100) + '%';
+    selOverlay.style.transform = `rotate(${ang}deg)`;
+    $('#dimText').textContent = `${sel.w.toFixed(1)} × ${sel.h.toFixed(1)} mm`;
+    $('#rotSlider').value = ang; $('#rotInput').value = ang;
+    $('#angleBadge').textContent = `${ang.toFixed(1)}°`; $('#angleBadge').hidden = !rotateDrag;
+
+    filterDrawer.hidden = false; document.body.classList.add('has-drawer');
+    $('#fBright').value = sel.f.br || 0; $('#vBright').textContent = sel.f.br || 0;
+    $('#fContrast').value = sel.f.ct || 0; $('#vContrast').textContent = sel.f.ct || 0;
+    $('#fSat').value = sel.f.st || 0; $('#vSat').textContent = sel.f.st || 0;
+    $('#fGray').value = sel.f.gs || 0; $('#vGray').textContent = sel.f.gs || 0;
+    $('#fOp').value = sel.f.op ?? 100; $('#vOp').textContent = sel.f.op ?? 100;
+    $('#textPanel').hidden = true;
+    $('#quickItemActions').hidden = false; $('#transformPanel').hidden = false;
+    $('#fillBtn').disabled = false;
+  }
+
+  function draw() {
+    render(ctx, 3, cur, true);
+    $('#pl').textContent = `صفحة ${cur + 1} / ${pages}`;
+    $('#pageKind').textContent = (cur % 2 === 1) ? 'الظهر' : 'الوجه';
+    if (selType === 'txt' && sel) {
+      $('#tVal').value = sel.text; $('#tSize').value = sel.size;
+      $('#tColor').value = sel.color; $('#tRot').value = sel.rot;
+    }
+    updateOverlay();
+  }
+
+  function arrange(pg) {
+    const L = items.filter(i => i.pg === pg), G = 6, M = 10, rows = [];
+    let row = [], rw = 0;
+    for (const it of L) {
+      if (row.length && rw + G + it.w > 210 - 2 * M) { rows.push(row); row = []; rw = 0; }
+      rw += (row.length ? G : 0) + it.w; row.push(it);
+    }
+    if (row.length) rows.push(row);
+    let y = M;
+    for (const r of rows) {
+      const tw = r.reduce((a, i) => a + i.w, 0) + G * (r.length - 1);
+      let x = (210 - tw) / 2;
+      for (const it of r) { it.x = x; it.y = y; x += it.w + G; }
+      y += Math.max(...r.map(i => i.h)) + G;
+    }
+  }
+
+  function mirror(loadedImgs) {
+    const srcItems = items.filter(i => i.pg === cur);
+    if (!srcItems.length) return;
+    srcItems.forEach((s, i) => {
+      const m = loadedImgs[i % loadedImgs.length];
+      items.push({
+        img: m.img, src: m.src, pg: cur + 1,
+        w: s.w, h: s.h, x: 210 - s.x - s.w, y: s.y,
+        angle: normAngle(-getAngle(s)), f: F0()
+      });
+    });
+    pages = Math.max(pages, cur + 2);
+  }
+
+  // --- أحداث القوالب وإضافة الصور ---
+  $('#addf').onchange = async e => {
+    const fs = [...e.target.files]; if (!fs.length) return;
+    snapshot();
+    for (const f of fs) { const m = mk(await loadFile(f), cur, 85.6); items.push(m); sel = m; selType = 'img'; }
+    arrange(cur); e.target.value = ''; draw(); scheduleSave();
+  };
+  $('#idf').onchange = async e => {
+    const fs = [...e.target.files]; if (fs.length < 2) { toast('اختر صورتين: الوجه ثم الظهر.', 'err'); e.target.value = ''; return; }
+    snapshot();
+    const [a, b] = await Promise.all([loadFile(fs[0]), loadFile(fs[1])]);
+    items = []; sel = null; selType = null; cur = 0; pages = 2;
+    for (let i = 0; i < 5; i++) items.push({ img: a.img, src: a.src, pg: 0, w: 85.6, h: 54, x: 0, y: 0, angle: 0, f: F0() });
+    arrange(0); mirror([b]); e.target.value = ''; draw(); scheduleSave();
+    toast('تم تجهيز قالب الهوية ×5 (وجه + ظهر معكوس أفقياً).', 'ok');
+  };
+  $('#card2f').onchange = async e => {
+    const fs = [...e.target.files]; if (!fs.length) return;
+    snapshot();
+    const a = await loadFile(fs[0]), b = fs[1] ? await loadFile(fs[1]) : null;
+    items = []; sel = null; selType = null; cur = 0; pages = b ? 2 : 1;
+    items.push({ img: a.img, src: a.src, pg: 0, w: 120, h: 76, x: 45, y: 55, angle: 0, f: F0() });
+    items.push({ img: a.img, src: a.src, pg: 0, w: 120, h: 76, x: 45, y: 155, angle: 0, f: F0() });
+    if (b) mirror([b]); e.target.value = ''; draw(); scheduleSave();
+  };
+  $('#passf').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    snapshot(); const m = mk(await loadFile(f), cur, 175);
+    m.x = (210 - m.w) / 2; m.y = (297 - m.h) / 2; items.push(m); sel = m; selType = 'img';
+    e.target.value = ''; draw(); scheduleSave();
+  };
+  $('#grid4f').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    snapshot(); const a = await loadFile(f);
+    items = items.filter(i => i.pg !== cur);
+    const w = 90, h = Math.min(125, w * a.img.height / a.img.width);
+    [[12, 20], [108, 20], [12, 155], [108, 155]].forEach(([x, y]) => {
+      items.push({ img: a.img, src: a.src, pg: cur, w, h, x, y, angle: 0, f: F0() });
+    });
+    sel = null; selType = null; e.target.value = ''; draw(); scheduleSave();
+  };
+  $('#backf').onchange = async e => {
+    const im = await Promise.all([...e.target.files].map(loadFile));
+    if (im.length) { snapshot(); items = items.filter(i => i.pg !== cur + 1); mirror(im); cur = Math.min(cur + 1, pages - 1); sel = null; selType = null; draw(); scheduleSave(); }
+    e.target.value = '';
+  };
+
+  // --- الكاميرا المباشرة ---
+  $('#camOpenBtn').onclick = async () => {
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      $('#camVideo').srcObject = camStream;
+      $('#camModal').classList.add('open');
+    } catch (e) { toast('تعذر فتح الكاميرا. تأكد من الصلاحيات وفتح الرابط عبر HTTPS.', 'err'); }
+  };
+  const closeCam = () => {
+    if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+    $('#camModal').classList.remove('open');
+  };
+  $('#camCloseBtn').onclick = closeCam;
+  $('#camSnapBtn').onclick = async () => {
+    const v = $('#camVideo'); if (!v.videoWidth) return;
+    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0);
+    const src = c.toDataURL('image/jpeg', 0.9);
+    const img = await loadSrc(src);
+    snapshot(); const m = mk({ img, src }, cur, 85.6); items.push(m); sel = m; selType = 'img';
+    arrange(cur); closeCam(); draw(); scheduleSave();
+  };
+
+  // --- مولد رمز QR ---
+  $('#qrOpenBtn').onclick = () => $('#qrModal').classList.add('open');
+  $('#qrInsertBtn').onclick = async () => {
+    const txt = $('#qrText').value.trim(); if (!txt) { toast('اكتب نصاً أو رابطاً لإنشاء الرمز.', 'err'); return; }
+    const sizeMm = Math.max(15, Math.min(120, +$('#qrSize').value || 30));
+    const box = $('#qrHiddenBox'); box.innerHTML = '';
+    if (!window.QRCode) { toast('تعذر تحميل مكتبة QR، تأكد من الاتصال بالإنترنت.', 'err'); return; }
+    new QRCode(box, { text: txt, width: 320, height: 320, correctLevel: QRCode.CorrectLevel.M });
+    setTimeout(async () => {
+      const qCv = box.querySelector('canvas'); if (!qCv) return;
+      const src = qCv.toDataURL('image/png');
+      const img = await loadSrc(src);
+      snapshot();
+      const m = { img, src, pg: cur, w: sizeMm, h: sizeMm, x: (210 - sizeMm) / 2, y: 20, angle: 0, f: F0() };
+      items.push(m); sel = m; selType = 'img';
+      $('#qrModal').classList.remove('open'); $('#qrText').value = '';
+      draw(); scheduleSave(); toast('تم إدراج رمز QR على الورقة.', 'ok');
+    }, 80);
+  };
+
+  // --- إدارة وإعادة ترتيب الصفحات ---
+  function renderPagesManager() {
+    const grid = $('#pagesGrid'); grid.innerHTML = '';
+    const tmp = document.createElement('canvas'); tmp.width = 210; tmp.height = 297;
+    const sv = sel; sel = null;
+    for (let p = 0; p < pages; p++) {
+      render(tmp.getContext('2d'), 1, p, false, true);
+      const div = document.createElement('div');
+      div.className = 'page-thumb' + (p === cur ? ' active' : '');
+      div.innerHTML = `
+        <img src="${tmp.toDataURL('image/jpeg', 0.7)}" alt="صفحة ${p + 1}">
+        <b style="font-size:12px">صفحة ${p + 1} (${p % 2 === 1 ? 'ظهر' : 'وجه'})</b>
+        <div class="page-thumb-actions">
+          <button data-act="up" data-p="${p}" ${p === 0 ? 'disabled' : ''}>▲</button>
+          <button data-act="dn" data-p="${p}" ${p === pages - 1 ? 'disabled' : ''}>▼</button>
+          <button data-act="rot" data-p="${p}" title="تدوير الصفحة 90°">⟳</button>
+          <button data-act="dup" data-p="${p}" title="نسخ الصفحة">⎘</button>
+          <button data-act="del" data-p="${p}" title="حذف الصفحة">✕</button>
+        </div>`;
+      div.querySelector('img').onclick = () => { cur = p; $('#pagesModal').classList.remove('open'); draw(); };
+      grid.appendChild(div);
+    }
+    sel = sv;
+    grid.querySelectorAll('button[data-act]').forEach(b => b.onclick = () => {
+      const p = +b.dataset.p, act = b.dataset.act;
+      snapshot();
+      if (act === 'up' && p > 0) swapPages(p, p - 1);
+      if (act === 'dn' && p < pages - 1) swapPages(p, p + 1);
+      if (act === 'rot') items.filter(i => i.pg === p).forEach(i => { i.angle = normAngle(getAngle(i) + 90); });
+      if (act === 'dup') {
+        const newPg = pages++;
+        items.filter(i => i.pg === p).forEach(i => items.push({ ...i, pg: newPg, f: { ...i.f } }));
+        texts.filter(t => t.pg === p).forEach(t => texts.push({ ...t, pg: newPg, id: Date.now() + Math.random() }));
+      }
+      if (act === 'del') {
+        if (pages < 2) { items = items.filter(i => i.pg !== 0); texts = texts.filter(t => t.pg !== 0); }
+        else {
+          items = items.filter(i => i.pg !== p); items.forEach(i => { if (i.pg > p) i.pg--; });
+          texts = texts.filter(t => t.pg !== p); texts.forEach(t => { if (t.pg > p) t.pg--; });
+          pages--; cur = Math.min(cur, pages - 1);
+        }
+      }
+      draw(); renderPagesManager(); scheduleSave();
+    });
+  }
+  const swapPages = (a, b) => {
+    items.forEach(i => { if (i.pg === a) i.pg = b; else if (i.pg === b) i.pg = a; });
+    texts.forEach(t => { if (t.pg === a) t.pg = b; else if (t.pg === b) t.pg = a; });
+  };
+  $('#pagesMgrBtn').onclick = () => { renderPagesManager(); $('#pagesModal').classList.add('open'); };
+  $('#pmAddPage').onclick = () => { snapshot(); pages++; cur = pages - 1; draw(); renderPagesManager(); scheduleSave(); };
+
+  // --- المعاينة بملء الشاشة ---
+  let vZoom = 100;
+  $('#viewerBtn').onclick = () => {
+    const tmp = document.createElement('canvas'); tmp.width = 1260; tmp.height = 1782;
+    const sv = sel; sel = null; render(tmp.getContext('2d'), 6, cur, false); sel = sv;
+    $('#viewerImg').src = tmp.toDataURL('image/jpeg', 0.92);
+    vZoom = 100; $('#vZoomVal').textContent = '100%'; $('#viewerImg').style.width = '100%';
+    $('#viewerModal').classList.add('open');
+  };
+  $('#vClose').onclick = () => $('#viewerModal').classList.remove('open');
+  $('#vZoomIn').onclick = () => { vZoom = Math.min(250, vZoom + 25); $('#vZoomVal').textContent = vZoom + '%'; $('#viewerImg').style.width = vZoom + '%'; };
+  $('#vZoomOut').onclick = () => { vZoom = Math.max(50, vZoom - 25); $('#vZoomVal').textContent = vZoom + '%'; $('#viewerImg').style.width = vZoom + '%'; };
+
+  // --- النسخ الاحتياطي والاستعادة JSON ---
+  $('#backupSaveBtn').onclick = () => {
+    const data = {
+      version: 4, pages, cur, wm, cal, texts,
+      items: items.map(it => ({ src: it.src, pg: it.pg, w: it.w, h: it.h, x: it.x, y: it.y, angle: getAngle(it), f: it.f }))
+    };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    a.download = 'waraqati-backup.json'; a.click();
+    toast('تم حفظ نسخة احتياطية من المشروع.', 'ok');
+  };
+  $('#backupLoadInput').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      snapshot(); await applyProjectData(data); scheduleSave();
+      toast('تم استعادة المشروع بنجاح!', 'ok');
+    } catch (err) { toast('ملف النسخة الاحتياطية غير صالح.', 'err'); }
+    e.target.value = '';
+  };
+
+  // --- الصفحات والنصوص والعلامة المائية والمعايرة ---
+  $('#pv').onclick = () => { cur = Math.max(0, cur - 1); sel = null; selType = null; draw(); };
+  $('#nx').onclick = () => { cur = Math.min(pages - 1, cur + 1); sel = null; selType = null; draw(); };
+  $('#ap').onclick = () => { snapshot(); pages++; cur = pages - 1; sel = null; selType = null; draw(); scheduleSave(); };
+  $('#dp').onclick = () => {
+    snapshot();
+    if (pages < 2) { items = items.filter(i => i.pg !== 0); texts = texts.filter(t => t.pg !== 0); }
+    else {
+      items = items.filter(i => i.pg !== cur); items.forEach(i => { if (i.pg > cur) i.pg--; });
+      texts = texts.filter(t => t.pg !== cur); texts.forEach(t => { if (t.pg > cur) t.pg--; });
+      pages--; cur = Math.min(cur, pages - 1);
+    }
+    sel = null; selType = null; draw(); scheduleSave();
+  };
+  $('#clearAllBtn').onclick = () => {
+    snapshot(); items = []; texts = []; pages = 1; cur = 0; sel = null; selType = null;
+    localStorage.removeItem('waraqati_v4'); draw(); toast('تم مسح جميع الصفحات.', 'ok');
+  };
+  $('#ar').onclick = () => { snapshot(); arrange(cur); draw(); scheduleSave(); };
+  $('#bd').onchange = () => draw();
+
+  $('#addTextBtn').onclick = () => {
+    snapshot(); const t = { id: Date.now(), pg: cur, text: 'نسخة رسمية', x: 105, y: 20, size: 7, color: '#1b2430', rot: 0 };
+    texts.push(t); sel = t; selType = 'txt'; draw(); scheduleSave();
+  };
+  $('#tVal').oninput = e => { if (selType === 'txt' && sel) { sel.text = e.target.value; render(ctx, 3, cur, true); scheduleSave(); } };
+  $('#tSize').oninput = e => { if (selType === 'txt' && sel) { sel.size = Math.max(3, +e.target.value || 7); render(ctx, 3, cur, true); scheduleSave(); } };
+  $('#tColor').oninput = e => { if (selType === 'txt' && sel) { sel.color = e.target.value; render(ctx, 3, cur, true); scheduleSave(); } };
+  $('#tRot').oninput = e => { if (selType === 'txt' && sel) { sel.rot = +e.target.value || 0; render(ctx, 3, cur, true); scheduleSave(); } };
+  $('#delTextBtn').onclick = () => { if (selType === 'txt' && sel) { snapshot(); texts = texts.filter(t => t !== sel); sel = null; selType = null; draw(); scheduleSave(); } };
+
+  $('#wmOn').onchange = e => { wm.on = e.target.checked; $('#wmControls').hidden = !wm.on; render(ctx, 3, cur, true); scheduleSave(); };
+  $('#wmText').oninput = e => { wm.text = e.target.value; render(ctx, 3, cur, true); scheduleSave(); };
+  $('#wmColor').oninput = e => { wm.color = e.target.value; render(ctx, 3, cur, true); scheduleSave(); };
+  $('#wmAlpha').oninput = e => { wm.alpha = +e.target.value || 20; render(ctx, 3, cur, true); scheduleSave(); };
+  $('#wmAngle').oninput = e => { wm.angle = +e.target.value || 0; render(ctx, 3, cur, true); scheduleSave(); };
+  $('#wmSize').oninput = e => { wm.size = +e.target.value || 10; $('#wmSizeV').textContent = wm.size + ' مم'; render(ctx, 3, cur, true); scheduleSave(); };
+
+  const setCal = (axis, val) => { cal[axis] = +val.toFixed(1); $('#calX').value = cal.x; $('#calY').value = cal.y; draw(); scheduleSave(); };
+  $('#calX').oninput = e => setCal('x', +e.target.value || 0);
+  $('#calY').oninput = e => setCal('y', +e.target.value || 0);
+  $('#calXm').onclick = () => setCal('x', cal.x - 0.5); $('#calXp').onclick = () => setCal('x', cal.x + 0.5);
+  $('#calYm').onclick = () => setCal('y', cal.y - 0.5); $('#calYp').onclick = () => setCal('y', cal.y + 0.5);
+  $('#resetCal').onclick = () => { cal.x = 0; cal.y = 0; syncSettings(); draw(); scheduleSave(); };
+
+  // --- إجراءات المستند المحدد والتدوير الحر والتحريك الدقيق ---
+  $('#dupBtn').onclick = () => { if (selType === 'img' && sel) { snapshot(); items.push({ ...sel, f: { ...sel.f } }); arrange(cur); draw(); scheduleSave(); } };
+  $('#dupMultiBtn').onclick = () => {
+    if (selType !== 'img' || !sel) return;
+    snapshot(); const n = Math.min(30, +$('#dupCount').value || 1);
+    for (let i = 0; i < n; i++) items.push({ ...sel, f: { ...sel.f } });
+    arrange(cur); draw(); scheduleSave();
+  };
+  $('#centerBtn').onclick = () => { if (selType === 'img' && sel) { snapshot(); sel.x = (210 - sel.w) / 2; sel.y = (297 - sel.h) / 2; draw(); scheduleSave(); } };
+  $('#fillBtn').onclick = () => {
+    if (selType !== 'img' || !sel) return;
+    snapshot(); const G = 5, M = 10;
+    const cols = Math.max(1, Math.floor((210 - 2 * M + G) / (sel.w + G)));
+    const rows = Math.max(1, Math.floor((297 - 2 * M + G) / (sel.h + G)));
+    const b = { ...sel, f: { ...sel.f } }; items = items.filter(i => i.pg !== cur);
+    const sx = (210 - (cols * b.w + (cols - 1) * G)) / 2, sy = (297 - (rows * b.h + (rows - 1) * G)) / 2;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) items.push({ ...b, f: { ...b.f }, x: sx + c * (b.w + G), y: sy + r * (b.h + G) });
+    sel = null; selType = null; draw(); scheduleSave();
+    toast(`تم ملء الورقة بـ ${cols * rows} نسخ.`, 'ok');
+  };
+
+  // التدوير الحر بالسحب أو النقر السريع 90°
+  $('#ovRot').onpointerdown = e => {
+    e.stopPropagation(); if (!sel || selType !== 'img') return; snapshot();
+    const r = cv.getBoundingClientRect();
+    const ox = (cur % 2 === 1) ? cal.x : 0, oy = (cur % 2 === 1) ? cal.y : 0;
+    const cx = r.left + (sel.x + ox + sel.w / 2) / 210 * r.width, cy = r.top + (sel.y + oy + sel.h / 2) / 297 * r.height;
+    rotateDrag = { cx, cy, startP: Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI, startA: getAngle(sel), moved: false };
+    $('#ovRot').setPointerCapture(e.pointerId); updateOverlay();
+  };
+  $('#ovRot').onpointermove = e => {
+    if (!rotateDrag || !sel) return;
+    const d = Math.atan2(e.clientY - rotateDrag.cy, e.clientX - rotateDrag.cx) * 180 / Math.PI - rotateDrag.startP;
+    if (Math.abs(d) > 2) rotateDrag.moved = true;
+    sel.angle = snapAngle(normAngle(rotateDrag.startA + d));
+    render(ctx, 3, cur, true); updateOverlay();
+  };
+  $('#ovRot').onpointerup = () => {
+    if (!rotateDrag) return; const moved = rotateDrag.moved; rotateDrag = null;
+    if (!moved && sel) sel.angle = normAngle(getAngle(sel) + 90);
+    draw(); scheduleSave();
+  };
+  const setSelAngle = deg => { if (selType === 'img' && sel) { sel.angle = normAngle(deg); render(ctx, 3, cur, true); updateOverlay(); scheduleSave(); } };
+  $('#rotSlider').oninput = e => setSelAngle(+e.target.value);
+  $('#rotInput').oninput = e => setSelAngle(+e.target.value || 0);
+  $('#rotMinus1').onclick = () => { if (sel) { snapshot(); setSelAngle(getAngle(sel) - 1); } };
+  $('#rotPlus1').onclick = () => { if (sel) { snapshot(); setSelAngle(getAngle(sel) + 1); } };
+  $('#rotResetBtn').onclick = () => { if (sel) { snapshot(); setSelAngle(0); } };
+
+  const nudgeSel = (dx, dy) => {
+    if (selType !== 'img' || !sel) return; snapshot(); const s = +$('#nudgeStep').value || 1;
+    sel.x = Math.max(0, Math.min(210 - sel.w, sel.x + dx * s));
+    sel.y = Math.max(0, Math.min(297 - sel.h, sel.y + dy * s));
+    draw(); scheduleSave();
+  };
+  $('#nudgeUp').onclick = () => nudgeSel(0, -1); $('#nudgeDown').onclick = () => nudgeSel(0, 1);
+  $('#nudgeLeft').onclick = () => nudgeSel(-1, 0); $('#nudgeRight').onclick = () => nudgeSel(1, 0);
+  $('#bringFwdBtn').onclick = () => { const i = items.indexOf(sel); if (i >= 0 && i < items.length - 1) { snapshot(); [items[i], items[i + 1]] = [items[i + 1], items[i]]; draw(); scheduleSave(); } };
+  $('#sendBackBtn').onclick = () => { const i = items.indexOf(sel); if (i > 0) { snapshot(); [items[i], items[i - 1]] = [items[i - 1], items[i]]; draw(); scheduleSave(); } };
+
+  $('#ovDel').onclick = e => { e.stopPropagation(); if (sel) { snapshot(); items = items.filter(i => i !== sel); sel = null; selType = null; draw(); scheduleSave(); } };
+
+  // تغيير الحجم من مقبض الزاوية
+  $('#ovRes').onpointerdown = e => {
+    e.stopPropagation(); if (!sel || selType !== 'img') return; snapshot();
+    resizeDrag = { sx: e.clientX, sy: e.clientY, bw: sel.w, bh: sel.h, bx: sel.x, by: sel.y, ratio: sel.h / sel.w };
+    $('#ovRes').setPointerCapture(e.pointerId);
+  };
+  $('#ovRes').onpointermove = e => {
+    if (!resizeDrag || !sel) return;
+    const r = cv.getBoundingClientRect();
+    const dxMm = (resizeDrag.sx - e.clientX) / r.width * 210;
+    const nw = Math.max(15, Math.min(200, resizeDrag.bw + dxMm));
+    sel.w = nw; sel.h = nw * resizeDrag.ratio;
+    sel.x = Math.max(0, Math.min(210 - sel.w, resizeDrag.bx + (resizeDrag.bw - sel.w)));
+    render(ctx, 3, cur, true); updateOverlay();
+  };
+  $('#ovRes').onpointerup = () => { resizeDrag = null; scheduleSave(); };
+
+  // نافذة الأبعاد اليدوية
+  $('#dimBadge').onclick = e => {
+    e.stopPropagation(); if (!sel || selType !== 'img') return;
+    $('#mW').value = +sel.w.toFixed(1); $('#mH').value = +sel.h.toFixed(1);
+    $('#mX').value = +sel.x.toFixed(1); $('#mY').value = +sel.y.toFixed(1);
+    $('#dimModal').classList.add('open');
+  };
+  $('#mW').oninput = () => { if (sel && $('#mLock').checked) $('#mH').value = +((+$('#mW').value || 1) * (sel.h / sel.w)).toFixed(1); };
+  $('#mH').oninput = () => { if (sel && $('#mLock').checked) $('#mW').value = +((+$('#mH').value || 1) / (sel.h / sel.w)).toFixed(1); };
+  $('#mIdSize').onclick = () => { $('#mW').value = 85.6; $('#mH').value = 54.0; };
+  $('#mSaveDim').onclick = () => {
+    if (!sel) return; snapshot();
+    sel.w = Math.max(10, +$('#mW').value || sel.w); sel.h = Math.max(10, +$('#mH').value || sel.h);
+    sel.x = Math.max(0, +$('#mX').value || 0); sel.y = Math.max(0, +$('#mY').value || 0);
+    $('#dimModal').classList.remove('open'); draw(); scheduleSave();
+  };
+
+  // --- الفلاتر السفلية ---
+  const bindFilter = (id, key, lbl) => {
+    $(id).oninput = e => {
+      if (selType === 'img' && sel) { sel.f[key] = +e.target.value; $(lbl).textContent = e.target.value; render(ctx, 3, cur, true); scheduleSave(); }
+    };
+  };
+  bindFilter('#fBright', 'br', '#vBright'); bindFilter('#fContrast', 'ct', '#vContrast');
+  bindFilter('#fSat', 'st', '#vSat'); bindFilter('#fGray', 'gs', '#vGray'); bindFilter('#fOp', 'op', '#vOp');
+
+  document.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => {
+    if (selType !== 'img' || !sel) return; snapshot();
+    const p = b.dataset.pr; lastPreset = p; localStorage.setItem('waraqati_last_preset', p);
+    sel.f = { ...PRESETS[p] }; draw(); scheduleSave();
+  });
+  $('#applyAllBtn').onclick = () => {
+    if (selType !== 'img' || !sel) return; snapshot();
+    const fc = { ...sel.f }; items.forEach(it => { if (it.pg === cur) it.f = { ...fc }; });
+    draw(); scheduleSave(); toast('تم تطبيق الفلاتر على جميع الصور في الصفحة.', 'ok');
+  };
+  $('#fdDoneBtn').onclick = () => { sel = null; selType = null; draw(); };
+  $('#fdCropBtn').onclick = () => openCropModal();
+
+  // --- السحب والإفلات على الورقة ---
+  function pos(e) {
+    const r = cv.getBoundingClientRect();
+    const ox = (cur % 2 === 1) ? cal.x : 0, oy = (cur % 2 === 1) ? cal.y : 0;
+    return [(e.clientX - r.left) / r.width * 210 - ox, (e.clientY - r.top) / r.height * 297 - oy];
+  }
+  cv.onpointerdown = e => {
+    const [px, py] = pos(e); sel = null; selType = null; drag = null;
+    for (let i = texts.length - 1; i >= 0; i--) {
+      const t = texts[i];
+      if (t.pg === cur && Math.hypot(px - t.x, py - t.y) < 18) { snapshot(); sel = t; selType = 'txt'; drag = [px - t.x, py - t.y]; cv.setPointerCapture(e.pointerId); draw(); return; }
+    }
+    for (let i = items.length - 1; i >= 0; i--) {
+      const t = items[i];
+      if (t.pg === cur && pointInRot(px, py, t)) { snapshot(); sel = t; selType = 'img'; drag = [px - t.x, py - t.y]; cv.setPointerCapture(e.pointerId); break; }
+    }
+    draw();
+  };
+  cv.onpointermove = e => {
+    if (!drag || !sel) return; const [px, py] = pos(e); guideX = null; guideY = null;
+    if (selType === 'txt') {
+      sel.x = Math.max(5, Math.min(205, px - drag[0])); sel.y = Math.max(5, Math.min(292, py - drag[1]));
+      if ($('#snap').checked && Math.abs(sel.x - 105) < 3) { sel.x = 105; guideX = 105; }
+      render(ctx, 3, cur, true); return;
+    }
+    let nx = Math.max(0, Math.min(210 - sel.w, px - drag[0])), ny = Math.max(0, Math.min(297 - sel.h, py - drag[1]));
+    if ($('#snap').checked) {
+      if (Math.abs(nx - (105 - sel.w / 2)) < 3) { nx = 105 - sel.w / 2; guideX = 105; }
+      if (Math.abs(ny - (148.5 - sel.h / 2)) < 3) { ny = 148.5 - sel.h / 2; guideY = 148.5; }
+    }
+    sel.x = nx; sel.y = ny; render(ctx, 3, cur, true); updateOverlay();
+  };
+  cv.onpointerup = () => { if (drag) { drag = null; guideX = null; guideY = null; render(ctx, 3, cur, true); scheduleSave(); } };
+
+  // --- نافذة ضبط الحدود مع العدسة المكبرة الدائرية ---
+  const cropModal = $('#cropModal'), cropCv = $('#cropCv'), cropCtx = cropCv.getContext('2d');
+  const loupeCv = $('#loupeCv'), loupeCtx = loupeCv.getContext('2d');
+  let cropImg = null, pts = [], activePt = -1, activeEdge = -1, cropScale = 1, lastCropP = null;
+
+  function openCropModal() {
+    if (!sel || selType !== 'img') return;
+    cropImg = sel.img;
+    cropScale = Math.min((window.innerWidth - 32) / cropImg.width, (window.innerHeight - 150) / cropImg.height, 1);
+    cropCv.width = Math.max(100, Math.round(cropImg.width * cropScale));
+    cropCv.height = Math.max(100, Math.round(cropImg.height * cropScale));
+    resetCropPts(); cropModal.classList.add('open'); drawCrop();
+  }
+  $('#ovCrop').onclick = e => { e.stopPropagation(); openCropModal(); };
+  $('#cropCancel').onclick = () => { cropModal.classList.remove('open'); loupeCv.classList.remove('show'); };
+  const resetCropPts = () => { const w = cropCv.width, h = cropCv.height; pts = [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }]; };
+  $('#cropReset').onclick = () => { resetCropPts(); drawCrop(); };
+  $('#cropFull').onclick = () => { resetCropPts(); drawCrop(); };
+
+  async function rotateCropImg(dir) {
+    const c = document.createElement('canvas'); c.width = cropImg.height; c.height = cropImg.width;
+    const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(dir * Math.PI / 2); x.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
+    cropImg = await loadSrc(c.toDataURL('image/jpeg', 0.92));
+    cropScale = Math.min((window.innerWidth - 32) / cropImg.width, (window.innerHeight - 150) / cropImg.height, 1);
+    cropCv.width = Math.round(cropImg.width * cropScale); cropCv.height = Math.round(cropImg.height * cropScale);
+    resetCropPts(); drawCrop();
+  }
+  $('#cropRotR').onclick = () => rotateCropImg(1); $('#cropRotL').onclick = () => rotateCropImg(-1);
+
+  function drawCrop() {
+    cropCtx.clearRect(0, 0, cropCv.width, cropCv.height);
+    cropCtx.drawImage(cropImg, 0, 0, cropCv.width, cropCv.height);
+    cropCtx.save(); cropCtx.fillStyle = 'rgba(0,0,0,0.48)'; cropCtx.beginPath();
+    cropCtx.rect(0, 0, cropCv.width, cropCv.height);
+    cropCtx.moveTo(pts[0].x, pts[0].y); cropCtx.lineTo(pts[3].x, pts[3].y); cropCtx.lineTo(pts[2].x, pts[2].y); cropCtx.lineTo(pts[1].x, pts[1].y);
+    cropCtx.closePath(); cropCtx.fill('evenodd'); cropCtx.restore();
+
+    cropCtx.strokeStyle = '#18c948'; cropCtx.lineWidth = 2.5; cropCtx.beginPath();
+    cropCtx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < 4; i++) cropCtx.lineTo(pts[i].x, pts[i].y);
+    cropCtx.closePath(); cropCtx.stroke();
+
+    // مقابض منتصف الحواف (مربعات)
+    for (let i = 0; i < 4; i++) {
+      const a = pts[i], b = pts[(i + 1) % 4];
+      cropCtx.fillStyle = 'rgba(24,201,72,0.8)'; cropCtx.strokeStyle = '#fff'; cropCtx.lineWidth = 1.5;
+      cropCtx.fillRect((a.x + b.x) / 2 - 7, (a.y + b.y) / 2 - 7, 14, 14);
+      cropCtx.strokeRect((a.x + b.x) / 2 - 7, (a.y + b.y) / 2 - 7, 14, 14);
+    }
+    // مقابض الزوايا (دوائر)
+    pts.forEach(p => {
+      cropCtx.fillStyle = '#0b7a6b'; cropCtx.strokeStyle = '#18c948'; cropCtx.lineWidth = 3;
+      cropCtx.beginPath(); cropCtx.arc(p.x, p.y, 11, 0, Math.PI * 2); cropCtx.fill(); cropCtx.stroke();
+    });
+  }
+
+  function updateLoupe(px, py) {
+    loupeCv.classList.add('show');
+    loupeCv.classList.toggle('left', px > cropCv.width / 2);
+    const sx = px / cropScale, sy = py / cropScale, z = 2.4, lw = loupeCv.width, lh = loupeCv.height;
+    loupeCtx.clearRect(0, 0, lw, lh); loupeCtx.fillStyle = '#000'; loupeCtx.fillRect(0, 0, lw, lh);
+    loupeCtx.drawImage(cropImg, sx - (lw / 2) / z, sy - (lh / 2) / z, lw / z, lh / z, 0, 0, lw, lh);
+    loupeCtx.strokeStyle = '#18c948'; loupeCtx.lineWidth = 1.8;
+    loupeCtx.beginPath(); loupeCtx.moveTo(lw / 2, 0); loupeCtx.lineTo(lw / 2, lh); loupeCtx.moveTo(0, lh / 2); loupeCtx.lineTo(lw, lh / 2); loupeCtx.stroke();
+  }
+
+  const cropPos = e => { const r = cropCv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * cropCv.width, y: (e.clientY - r.top) / r.height * cropCv.height }; };
+  cropCv.onpointerdown = e => {
+    const p = cropPos(e); lastCropP = p;
+    activePt = pts.findIndex(pt => Math.hypot(pt.x - p.x, pt.y - p.y) < 22);
+    if (activePt >= 0) { cropCv.setPointerCapture(e.pointerId); updateLoupe(pts[activePt].x, pts[activePt].y); return; }
+    for (let i = 0; i < 4; i++) {
+      const mx = (pts[i].x + pts[(i + 1) % 4].x) / 2, my = (pts[i].y + pts[(i + 1) % 4].y) / 2;
+      if (Math.hypot(mx - p.x, my - p.y) < 20) { activeEdge = i; cropCv.setPointerCapture(e.pointerId); updateLoupe(mx, my); return; }
+    }
+  };
+  cropCv.onpointermove = e => {
+    if (activePt < 0 && activeEdge < 0) return;
+    const p = cropPos(e);
+    if (activePt >= 0) {
+      pts[activePt].x = Math.max(0, Math.min(cropCv.width, p.x)); pts[activePt].y = Math.max(0, Math.min(cropCv.height, p.y));
+      drawCrop(); updateLoupe(pts[activePt].x, pts[activePt].y);
+    } else if (activeEdge >= 0) {
+      const dx = p.x - lastCropP.x, dy = p.y - lastCropP.y; lastCropP = p;
+      const a = pts[activeEdge], b = pts[(activeEdge + 1) % 4];
+      a.x = Math.max(0, Math.min(cropCv.width, a.x + dx)); a.y = Math.max(0, Math.min(cropCv.height, a.y + dy));
+      b.x = Math.max(0, Math.min(cropCv.width, b.x + dx)); b.y = Math.max(0, Math.min(cropCv.height, b.y + dy));
+      drawCrop(); updateLoupe((a.x + b.x) / 2, (a.y + b.y) / 2);
+    }
+  };
+  cropCv.onpointerup = () => { activePt = -1; activeEdge = -1; loupeCv.classList.remove('show'); };
+
+  function solveHomography(src, dst) {
+    const A = [], B = [];
+    for (let i = 0; i < 4; i++) {
+      const { x, y } = src[i], { x: u, y: v } = dst[i];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u);
+      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v);
+    }
+    for (let i = 0; i < 8; i++) {
+      let max = i; for (let j = i + 1; j < 8; j++) if (Math.abs(A[j][i]) > Math.abs(A[max][i])) max = j;
+      [A[i], A[max]] = [A[max], A[i]]; [B[i], B[max]] = [B[max], B[i]];
+      for (let j = i + 1; j < 8; j++) { const f = A[j][i] / A[i][i]; for (let k = i; k < 8; k++) A[j][k] -= f * A[i][k]; B[j] -= f * B[i]; }
+    }
+    const x = new Array(8);
+    for (let i = 7; i >= 0; i--) { let s = B[i]; for (let j = i + 1; j < 8; j++) s -= A[i][j] * x[j]; x[i] = s / A[i][i]; }
+    return [...x, 1];
+  }
+
+  $('#cropApply').onclick = async () => {
+    if (!sel || selType !== 'img') return; snapshot();
+    const sPts = pts.map(p => ({ x: p.x / cropScale, y: p.y / cropScale }));
+    const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    const outW = Math.max(50, Math.round(Math.max(dist(sPts[0], sPts[1]), dist(sPts[3], sPts[2]))));
+    const outH = Math.max(50, Math.round(Math.max(dist(sPts[0], sPts[3]), dist(sPts[1], sPts[2]))));
+    const sCv = document.createElement('canvas'); sCv.width = cropImg.width; sCv.height = cropImg.height;
+    const sCtx = sCv.getContext('2d'); sCtx.drawImage(cropImg, 0, 0); const sData = sCtx.getImageData(0, 0, cropImg.width, cropImg.height).data;
+    const dCv = document.createElement('canvas'); dCv.width = outW; dCv.height = outH;
+    const dCtx = dCv.getContext('2d'); const dImg = dCtx.createImageData(outW, outH); const dData = dImg.data;
+    const H = solveHomography([{ x: 0, y: 0 }, { x: outW, y: 0 }, { x: outW, y: outH }, { x: 0, y: outH }], sPts);
+    for (let y = 0; y < outH; y++) for (let x = 0; x < outW; x++) {
+      const w = H[6] * x + H[7] * y + H[8];
+      const sx = Math.round((H[0] * x + H[1] * y + H[2]) / w), sy = Math.round((H[3] * x + H[4] * y + H[5]) / w);
+      if (sx >= 0 && sx < cropImg.width && sy >= 0 && sy < cropImg.height) {
+        const si = (sy * cropImg.width + sx) * 4, di = (y * outW + x) * 4;
+        dData[di] = sData[si]; dData[di + 1] = sData[si + 1]; dData[di + 2] = sData[si + 2]; dData[di + 3] = 255;
+      }
+    }
+    dCtx.putImageData(dImg, 0, 0);
+    const newSrc = dCv.toDataURL('image/jpeg', 0.93);
+    sel.img = await loadSrc(newSrc); sel.src = newSrc; sel.h = sel.w * (outH / outW); sel.angle = 0;
+    cropModal.classList.remove('open'); loupeCv.classList.remove('show');
+    draw(); scheduleSave(); toast('تم ضبط الحدود وتصحيح المنظور بنجاح!', 'ok');
+  };
+
+  // --- تصدير PDF متقدم ---
+  $('#exOpenBtn').onclick = () => {
+    if (!items.length && !texts.length) { toast('أضف مستنداً أولاً قبل التصدير.', 'err'); return; }
+    $('#exportModal').classList.add('open');
+  };
+  $('#exConfirmBtn').onclick = () => {
+    if (!window.jspdf || !window.jspdf.jsPDF) { toast('تعذر تحميل مكتبة PDF، تأكد من الاتصال بالإنترنت.', 'err'); return; }
+    const name = ($('#exFileName').value.trim() || 'waraqati.pdf').replace(/(\.pdf)?$/i, '.pdf');
+    const q = +$('#exQuality').value || 0.78;
+    const onlyCur = $('#exRange').value === 'cur';
+    const marks = $('#exCropMarks').checked;
+    try {
+      const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+      const c = document.createElement('canvas'); c.width = 1680; c.height = 2376;
+      const sv = sel; sel = null;
+      const list = onlyCur ? [cur] : [...Array(pages).keys()];
+      list.forEach((p, idx) => {
+        render(c.getContext('2d'), 8, p, false, marks);
+        if (idx) doc.addPage();
+        doc.addImage(c.toDataURL('image/jpeg', q), 'JPEG', 0, 0, 210, 297);
+      });
+      sel = sv;
+      doc.save(name);
+      $('#exportModal').classList.remove('open');
+      toast(`تم تحميل ${name}! اطبعه بحجم 100% مع القلب على الحافة الطويلة.`, 'ok');
+    } catch (e) { toast('حدث خطأ أثناء إنشاء ملف PDF.', 'err'); }
+  };
+
+  // --- الطباعة المباشرة ---
+  $('#printBtn').onclick = () => {
+    if (!items.length && !texts.length) { toast('أضف مستنداً أولاً للطباعة.', 'err'); return; }
+    const area = $('#printArea'); area.innerHTML = '';
+    const c = document.createElement('canvas'); c.width = 1680; c.height = 2376;
+    const sv = sel; sel = null;
+    for (let p = 0; p < pages; p++) {
+      render(c.getContext('2d'), 8, p, false);
+      const im = document.createElement('img'); im.src = c.toDataURL('image/jpeg', 0.94); area.appendChild(im);
+    }
+    sel = sv; setTimeout(() => window.print(), 250);
+  };
+
+  // التشغيل الأولي
+  syncSettings();
+  draw();
+  restoreState();
+});
+</script>
+</body>
+</html>
